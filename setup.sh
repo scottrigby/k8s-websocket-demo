@@ -28,8 +28,8 @@ data:
 EOF
 
 echo "Building container images..."
-podman build -t localhost:5001/websocket-server:latest ./websocket-server
-podman build -t localhost:5001/nextjs-app:latest ./nextjs-app
+podman build -f ./websocket-server/Containerfile -t localhost:5001/websocket-server:latest ./websocket-server
+podman build -f ./nextjs-app/Containerfile -t localhost:5001/nextjs-app:latest ./nextjs-app
 
 echo "Testing registry connectivity..."
 curl -f http://localhost:5001/v2/ || (echo "Registry not accessible" && exit 1)
