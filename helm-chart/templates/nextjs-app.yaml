@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nextjs-app
+spec:
+  replicas: {{ .Values.replicas }}
+  selector:
+    matchLabels:
+      app: nextjs-app
+  template:
+    metadata:
+      labels:
+        app: nextjs-app
+    spec:
+      containers:
+      - name: nextjs-app
+        image: {{ .Values.nextjsApp.image }}
+        imagePullPolicy: Always
+        ports:
+        - containerPort: {{ .Values.nextjsApp.port }}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: nextjs-app-service
+spec:
+  type: NodePort
+  ports:
+  - port: {{ .Values.nextjsApp.port }}
+    targetPort: {{ .Values.nextjsApp.port }}
+    nodePort: {{ .Values.nextjsApp.nodePort }}
+  selector:
+    app: nextjs-app

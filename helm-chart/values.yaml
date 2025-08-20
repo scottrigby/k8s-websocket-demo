@@ -1,0 +1,11 @@
+websocketServer:
+  image: localhost:5001/websocket-server:latest
+  port: 8080
+  nodePort: 30001
+
+nextjsApp:
+  image: localhost:5001/nextjs-app:latest
+  port: 3000
+  nodePort: 30000
+
+replicas: 1

@@ -1,5 +1,8 @@
 #!/bin/bash
 
+echo "Uninstalling Helm release..."
+helm uninstall websocket-demo 2>/dev/null || true
+
 echo "Deleting kind cluster..."
 kind delete cluster --name=websocket-demo
 

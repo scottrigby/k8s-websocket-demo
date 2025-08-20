@@ -42,13 +42,7 @@ echo "Verifying images in registry..."
 curl -f http://localhost:5001/v2/websocket-server/tags/list
 curl -f http://localhost:5001/v2/nextjs-app/tags/list
 
-echo "Deploying to Kubernetes..."
-kubectl apply -f k8s/
-
-echo "Waiting for pods to be ready..."
-kubectl wait --for=condition=ready pod -l app=websocket-server --timeout=120s
-kubectl wait --for=condition=ready pod -l app=nextjs-app --timeout=120s
-
-echo "Setup complete!"
-echo "Next.js app: http://localhost:30000"
-echo "WebSocket server: ws://localhost:30001"
+echo "Setup complete! Images built and pushed to registry."
+echo "Now run either:"
+echo "  ./kubectl.sh  (deploy with kubectl)"
+echo "  ./helm.sh     (deploy with Helm)"

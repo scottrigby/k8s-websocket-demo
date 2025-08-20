@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: websocket-server
+spec:
+  replicas: {{ .Values.replicas }}
+  selector:
+    matchLabels:
+      app: websocket-server
+  template:
+    metadata:
+      labels:
+        app: websocket-server
+    spec:
+      containers:
+      - name: websocket-server
+        image: {{ .Values.websocketServer.image }}
+        imagePullPolicy: Always
+        ports:
+        - containerPort: {{ .Values.websocketServer.port }}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: websocket-server-service
+spec:
+  type: NodePort
+  ports:
+  - port: {{ .Values.websocketServer.port }}
+    targetPort: {{ .Values.websocketServer.port }}
+    nodePort: {{ .Values.websocketServer.nodePort }}
+  selector:
+    app: websocket-server
