@@ -9,7 +9,22 @@ wss.on('connection', function connection(ws) {
   
   ws.on('message', function incoming(message) {
     console.log('Received:', message.toString());
-    ws.send(`Echo: ${message}`);
+    
+    const userMessage = message.toString();
+    const responses = [
+      `Processing: ${userMessage}`,
+      `Analyzing: ${userMessage}`,
+      `Almost done: ${userMessage}`,
+      `Complete: ${userMessage}`
+    ];
+
+    responses.forEach((response, index) => {
+      setTimeout(() => {
+        if (ws.readyState === WebSocket.OPEN) {
+          ws.send(response);
+        }
+      }, (index + 1) * 2000);
+    });
   });
   
   ws.on('close', function close() {
