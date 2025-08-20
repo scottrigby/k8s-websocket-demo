@@ -9,12 +9,12 @@ export default function Home() {
 
   useEffect(() => {
     const ws = new WebSocket('ws://localhost:30001');
-    
+
     ws.onopen = () => {
       console.log('Connected to WebSocket');
       setSocket(ws);
     };
-    
+
     ws.onmessage = (event) => {
       const messageData = event.data;
       setMessages(prev => [...prev, { text: messageData, timestamp: Date.now() }]);
@@ -24,12 +24,12 @@ export default function Home() {
         setCurrentRequestId(null);
       }
     };
-    
+
     ws.onclose = () => {
       console.log('Disconnected from WebSocket');
       setSocket(null);
     };
-    
+
     return () => {
       ws.close();
     };

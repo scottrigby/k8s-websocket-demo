@@ -1,16 +1,21 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: nextjs-app
+  name: {{ include "websocket-demo.fullname" . }}-nextjs-app
+  labels:
+    {{- include "websocket-demo.labels" . | nindent 4 }}
+    app.kubernetes.io/component: nextjs-app
 spec:
   replicas: {{ .Values.replicas }}
   selector:
     matchLabels:
-      app: nextjs-app
+      {{- include "websocket-demo.selectorLabels" . | nindent 6 }}
+      app.kubernetes.io/component: nextjs-app
   template:
     metadata:
       labels:
-        app: nextjs-app
+        {{- include "websocket-demo.selectorLabels" . | nindent 8 }}
+        app.kubernetes.io/component: nextjs-app
     spec:
       containers:
       - name: nextjs-app
@@ -22,7 +27,10 @@ spec:
 apiVersion: v1
 kind: Service
 metadata:
-  name: nextjs-app-service
+  name: {{ include "websocket-demo.fullname" . }}-nextjs-app
+  labels:
+    {{- include "websocket-demo.labels" . | nindent 4 }}
+    app.kubernetes.io/component: nextjs-app
 spec:
   type: NodePort
   ports:
@@ -30,4 +38,5 @@ spec:
     targetPort: {{ .Values.nextjsApp.port }}
     nodePort: {{ .Values.nextjsApp.nodePort }}
   selector:
-    app: nextjs-app
+    {{- include "websocket-demo.selectorLabels" . | nindent 4 }}
+    app.kubernetes.io/component: nextjs-app

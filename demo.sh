@@ -51,8 +51,8 @@ EOF
 
 wait_for_pods() {
     echo "Waiting for pods to be ready..."
-    command kubectl wait --for=condition=ready pod -l app=websocket-server --timeout=120s
-    command kubectl wait --for=condition=ready pod -l app=nextjs-app --timeout=120s
+    command kubectl wait --for=condition=ready pod -l app.kubernetes.io/component=websocket-server --timeout=120s
+    command kubectl wait --for=condition=ready pod -l app.kubernetes.io/component=nextjs-app --timeout=120s
 }
 
 show_access_info() {

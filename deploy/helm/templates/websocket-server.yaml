@@ -1,16 +1,21 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: websocket-server
+  name: {{ include "websocket-demo.fullname" . }}-websocket-server
+  labels:
+    {{- include "websocket-demo.labels" . | nindent 4 }}
+    app.kubernetes.io/component: websocket-server
 spec:
   replicas: {{ .Values.replicas }}
   selector:
     matchLabels:
-      app: websocket-server
+      {{- include "websocket-demo.selectorLabels" . | nindent 6 }}
+      app.kubernetes.io/component: websocket-server
   template:
     metadata:
       labels:
-        app: websocket-server
+        {{- include "websocket-demo.selectorLabels" . | nindent 8 }}
+        app.kubernetes.io/component: websocket-server
     spec:
       containers:
       - name: websocket-server
@@ -22,7 +27,10 @@ spec:
 apiVersion: v1
 kind: Service
 metadata:
-  name: websocket-server-service
+  name: {{ include "websocket-demo.fullname" . }}-websocket-server
+  labels:
+    {{- include "websocket-demo.labels" . | nindent 4 }}
+    app.kubernetes.io/component: websocket-server
 spec:
   type: NodePort
   ports:
@@ -30,4 +38,5 @@ spec:
     targetPort: {{ .Values.websocketServer.port }}
     nodePort: {{ .Values.websocketServer.nodePort }}
   selector:
-    app: websocket-server
+    {{- include "websocket-demo.selectorLabels" . | nindent 4 }}
+    app.kubernetes.io/component: websocket-server
